@@ -6,26 +6,19 @@
   <title>About | Siri Maddineni</title>
   <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:wght@400;700&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-    }
+    html, body { height: 100%; }
     body {
+      margin: 0;
       color: #1c1c1c;
       font-family: "Playfair Display", Georgia, serif;
       background-color: #f2f2f0;
-      background-image:
-        linear-gradient(to right, rgba(242,242,240,0.08) 0%, rgba(242,242,240,0.18) 45%, rgba(242,242,240,0.88) 72%, rgba(242,242,240,0.96) 100%),
-        url("photonew.jpeg");
-      background-size: cover;
-      background-position: 22% 55%;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
+      background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+      background-size: 4px 4px;
     }
-
     .wrap {
       max-width: 1200px;
-      min-height: 100vh;
+      height: 100vh;
+      min-height: 680px;
       margin: 0 auto;
       padding: 0 40px;
       box-sizing: border-box;
@@ -40,7 +33,7 @@
       align-items: center;
       gap: 24px;
       padding: 28px 0 18px;
-      border-bottom: 1px solid rgba(28, 28, 28, 0.16);
+      border-bottom: 1px solid #d8d8d6;
       font-family: "Raleway", Arial, sans-serif;
       font-size: 13px;
       letter-spacing: 0.1em;
@@ -64,24 +57,44 @@
       padding: 0 16px;
     }
 
-    /* Main area */
+    /* Main stage */
     .stage {
       flex: 1;
+      min-height: 0;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      padding: 40px 0 80px;
+      justify-content: space-between;
+      gap: 64px;
+      padding: 36px 0 56px;
+      box-sizing: border-box;
     }
 
-    /* About text */
+    /* Sharp square photo frame */
+    .photo-box {
+      flex: 0 0 auto;
+      width: min(460px, 46vw);
+      aspect-ratio: 1 / 1;
+      border: 1px solid #d8d8d6;
+      background: #fff;
+      overflow: hidden;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 35% 55%;
+      display: block;
+    }
+
+    /* About text with more space on the right */
     .about {
-      width: 40%;
-      max-width: 430px;
+      flex: 1;
+      max-width: 520px;
     }
     .about h2 {
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 400;
-      font-size: 46px;
+      font-size: 44px;
       line-height: 1.1;
       margin: 0 0 8px;
     }
@@ -92,11 +105,11 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       margin: 0 0 22px;
-      color: #333;
+      color: #444;
     }
     .about p {
       font-size: 17px;
-      line-height: 1.7;
+      line-height: 1.75;
       margin: 0 0 28px;
     }
     .button {
@@ -108,24 +121,17 @@
       font-family: "Raleway", Arial, sans-serif;
       font-size: 13px;
       letter-spacing: 0.06em;
-      background: rgba(242,242,240,0.65);
     }
     .button:hover { background: #1c1c1c; color: #fff; }
 
     /* Mobile */
     @media (max-width: 760px) {
-      body {
-        background-position: 28% 45%;
-        background-attachment: scroll;
-        background-image:
-          linear-gradient(to bottom, rgba(242,242,240,0.65) 0%, rgba(242,242,240,0.1) 25%, rgba(242,242,240,0.92) 72%),
-          url("photonew.jpeg");
-      }
-      .wrap { padding: 0 20px; }
+      .wrap { height: auto; min-height: 0; padding: 0 20px; }
       nav { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
       .nav-left, .nav-right { justify-content: center; gap: 20px; }
-      .stage { align-items: flex-end; padding: 120px 0 48px; }
-      .about { width: 100%; max-width: none; }
+      .stage { flex-direction: column; gap: 32px; padding: 32px 0 48px; align-items: stretch; }
+      .photo-box { width: 100%; }
+      .about { max-width: none; }
       .about h2 { font-size: 36px; }
     }
   </style>
@@ -145,6 +151,10 @@
     </nav>
 
     <div class="stage">
+      <div class="photo-box">
+        <img src="photonew.jpeg" alt="Siri Maddineni at an art gallery">
+      </div>
+
       <div class="about">
         <h2>About me</h2>
         <h3>Hi, I'm Siri</h3>
