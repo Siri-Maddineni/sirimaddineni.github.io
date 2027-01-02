@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Siri Maddineni</title>
-  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Mrs+Saint+Delafield&family=Playfair+Display:wght@400;700&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:wght@400;700&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
   <style>
     html, body { height: 100%; }
     body {
@@ -57,64 +57,45 @@
       padding: 0 16px;
     }
 
-    /* Main stage */
+    /* Main stage with full background photo */
     .stage {
       position: relative;
       flex: 1;
       min-height: 0;
-    }
-
-    /* Photo on stacked paper */
-    .photo-wrap {
-        position: absolute;
-        left: 8%;
-        top: 9%;
-        height: 66%;
-        width: auto;
-        aspect-ratio: 950 / 903;
-    }
-    .paper {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    }
-    .paper.back-1 { transform: rotate(-3deg) translate(-6px, 4px); }
-    .paper.back-2 { transform: rotate(2deg) translate(8px, -2px); }
-    .paper.front {
-      padding: 6px;
+      margin: 24px 0 36px;
+      background-image:
+        linear-gradient(to right, rgba(242,242,240,0) 42%, rgba(242,242,240,0.82) 72%, rgba(242,242,240,0.95) 100%),
+        url("photonew.jpeg");
+      background-size: cover;
+      background-position: 20% 60%;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 40px 64px;
       box-sizing: border-box;
-      transform: rotate(-1deg);
-    }
-    .paper.front img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      object-position: center center;
-      background: #fff;
     }
 
-    /* About text */
+    /* About text sitting on the right negative space */
     .about {
-      position: absolute;
-      left: 60%;
-      top: 22%;
-      width: 34%;
+      width: 42%;
+      max-width: 440px;
     }
     .about h2 {
-      font-family: "Pinyon Script", cursive;
-      font-weight: 400;
-      font-size: 72px;
-      line-height: 1;
-      margin: 0 0 4px;
-    }
-    .about h3 {
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 400;
-      font-size: 30px;
-      letter-spacing: 0.02em;
-      margin: 0 0 20px;
+      font-size: 44px;
+      line-height: 1.1;
+      margin: 0 0 8px;
+    }
+    .about h3 {
+      font-family: "Raleway", Arial, sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+      color: #444;
     }
     .about p {
       font-size: 17px;
@@ -130,6 +111,7 @@
       font-family: "Raleway", Arial, sans-serif;
       font-size: 13px;
       letter-spacing: 0.06em;
+      background: rgba(242,242,240,0.5);
     }
     .button:hover { background: #1c1c1c; color: #fff; }
 
@@ -138,10 +120,18 @@
       .wrap { height: auto; min-height: 0; padding: 0 20px; }
       nav { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
       .nav-left, .nav-right { justify-content: center; gap: 20px; }
-      .stage { display: flex; flex-direction: column; gap: 32px; padding-top: 32px; }
-      .photo-wrap, .about { position: relative; left: auto; top: auto; width: 100%; height: 420px; }
-      .about { height: auto; }
-      .about h2 { font-size: 56px; }
+      .stage {
+        min-height: 520px;
+        margin: 20px 0 32px;
+        padding: 32px 24px;
+        align-items: flex-end;
+        background-position: 30% 45%;
+        background-image:
+          linear-gradient(to bottom, rgba(242,242,240,0) 30%, rgba(242,242,240,0.92) 78%),
+          url("photonew.jpeg");
+      }
+      .about { width: 100%; max-width: none; }
+      .about h2 { font-size: 36px; }
     }
   </style>
 </head>
@@ -160,17 +150,9 @@
     </nav>
 
     <div class="stage">
-      <div class="photo-wrap">
-        <div class="paper back-2"></div>
-        <div class="paper back-1"></div>
-        <div class="paper front">
-          <img src="photo.jpeg" alt="Siri Maddineni">
-        </div>
-      </div>
-
       <div class="about">
         <h2>About me</h2>
-        <h3>HI, I'M SIRI</h3>
+        <h3>Hi, I'm Siri</h3>
         <p>[Two or three sentences in your own words: what you study, what you're working on, and what you're curious about.]</p>
         <a class="button" href="blog.html">Read the blog →</a>
       </div>
