@@ -67,21 +67,26 @@
       box-sizing: border-box;
     }
 
-    /* Clearly visible thin border, zoomed in more */
+    /* Outer border with ~1/4 cm transparent gap showing the dot-grid background */
     .photo-box {
       flex: 0 0 auto;
       width: min(490px, 46vw);
-      aspect-ratio: 4 / 5;
+      padding: 9px;
       border: 1px solid #9e9e9b;
-      overflow: hidden;
+      background: transparent;
       box-sizing: border-box;
     }
-    .photo-box img {
+    .photo-inner {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+    .photo-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 34% 48%;
-      transform: scale(1.38);
+      transform: scale(1.42);
       transform-origin: 34% 48%;
       display: block;
     }
@@ -153,13 +158,15 @@
 
     <div class="stage">
       <div class="photo-box">
-        <img src="photonew.jpeg" alt="Siri Maddineni at an art gallery">
+        <div class="photo-inner">
+          <img src="photonew.jpeg" alt="Siri Maddineni at an art gallery">
+        </div>
       </div>
 
       <div class="about">
         <h2>About me</h2>
         <h3>Hi, I'm Siri</h3>
-        <p>I’m a Computer Science student at DSATM (Class of 2028) working at the intersection of visual perception, retrieval-augmented generation, and human-centered ML. Lately, I’ve been exploring how machines see, retrieve, and reason—from comparing saliency and visual homogeneity in synthetic displays to building RAG pipelines and interactive tools. I use this space to document what I’m reading, testing, and building along the way.</p>
+        <p>I'm a Computer Science student at DSATM in Bangalore (Class of 2028), interested in computational neuroscience and interpretability. I keep coming back to one question: how do machines see, retrieve and reason, and how does that compare with how we do? Lately that has taken me from comparing saliency and visual homogeneity in synthetic displays to building a retrieval pipeline over brain-decoding papers. I'm early in my research journey, so a lot of what I post here is me testing an idea, finding where it breaks, and writing down what I learned. Long term, I want to work in a research lab on hard, meaningful questions. This space is where I document what I'm building and figuring out along the way..</p>
         <a class="button" href="blog.html">Read the blog →</a>
       </div>
     </div>
