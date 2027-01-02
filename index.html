@@ -6,19 +6,26 @@
   <title>About | Siri Maddineni</title>
   <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:wght@400;700&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    html, body { height: 100%; }
-    body {
+    html, body {
+      height: 100%;
       margin: 0;
+    }
+    body {
       color: #1c1c1c;
       font-family: "Playfair Display", Georgia, serif;
       background-color: #f2f2f0;
-      background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
-      background-size: 4px 4px;
+      background-image:
+        linear-gradient(to right, rgba(242,242,240,0.08) 0%, rgba(242,242,240,0.18) 45%, rgba(242,242,240,0.88) 72%, rgba(242,242,240,0.96) 100%),
+        url("photonew.jpeg");
+      background-size: cover;
+      background-position: 22% 55%;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
     }
+
     .wrap {
       max-width: 1200px;
-      height: 100vh;
-      min-height: 680px;
+      min-height: 100vh;
       margin: 0 auto;
       padding: 0 40px;
       box-sizing: border-box;
@@ -33,7 +40,7 @@
       align-items: center;
       gap: 24px;
       padding: 28px 0 18px;
-      border-bottom: 1px solid #d8d8d6;
+      border-bottom: 1px solid rgba(28, 28, 28, 0.16);
       font-family: "Raleway", Arial, sans-serif;
       font-size: 13px;
       letter-spacing: 0.1em;
@@ -57,34 +64,24 @@
       padding: 0 16px;
     }
 
-    /* Main stage with full background photo */
+    /* Main area */
     .stage {
-      position: relative;
       flex: 1;
-      min-height: 0;
-      margin: 24px 0 36px;
-      background-image:
-        linear-gradient(to right, rgba(242,242,240,0) 42%, rgba(242,242,240,0.82) 72%, rgba(242,242,240,0.95) 100%),
-        url("photonew.jpeg");
-      background-size: cover;
-      background-position: 20% 60%;
-      background-repeat: no-repeat;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: 40px 64px;
-      box-sizing: border-box;
+      padding: 40px 0 80px;
     }
 
-    /* About text sitting on the right negative space */
+    /* About text */
     .about {
-      width: 42%;
-      max-width: 440px;
+      width: 40%;
+      max-width: 430px;
     }
     .about h2 {
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 400;
-      font-size: 44px;
+      font-size: 46px;
       line-height: 1.1;
       margin: 0 0 8px;
     }
@@ -95,7 +92,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       margin: 0 0 22px;
-      color: #444;
+      color: #333;
     }
     .about p {
       font-size: 17px;
@@ -111,25 +108,23 @@
       font-family: "Raleway", Arial, sans-serif;
       font-size: 13px;
       letter-spacing: 0.06em;
-      background: rgba(242,242,240,0.5);
+      background: rgba(242,242,240,0.65);
     }
     .button:hover { background: #1c1c1c; color: #fff; }
 
     /* Mobile */
     @media (max-width: 760px) {
-      .wrap { height: auto; min-height: 0; padding: 0 20px; }
-      nav { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
-      .nav-left, .nav-right { justify-content: center; gap: 20px; }
-      .stage {
-        min-height: 520px;
-        margin: 20px 0 32px;
-        padding: 32px 24px;
-        align-items: flex-end;
-        background-position: 30% 45%;
+      body {
+        background-position: 28% 45%;
+        background-attachment: scroll;
         background-image:
-          linear-gradient(to bottom, rgba(242,242,240,0) 30%, rgba(242,242,240,0.92) 78%),
+          linear-gradient(to bottom, rgba(242,242,240,0.65) 0%, rgba(242,242,240,0.1) 25%, rgba(242,242,240,0.92) 72%),
           url("photonew.jpeg");
       }
+      .wrap { padding: 0 20px; }
+      nav { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
+      .nav-left, .nav-right { justify-content: center; gap: 20px; }
+      .stage { align-items: flex-end; padding: 120px 0 48px; }
       .about { width: 100%; max-width: none; }
       .about h2 { font-size: 36px; }
     }
